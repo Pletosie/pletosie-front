@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useStore } from "./store";
+import { api } from "@/lib/api";
 const themes = [
   "citron",
   "marron",
@@ -15,19 +17,24 @@ const themeNames: Record<string, string> = {
   petrole: "Bleu pétrole",
 };
 export function ThemeSwitcher() {
+  const { user } = useStore();
   const [theme, setTheme] = useState("citron");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("pletosie-theme");
-      if (saved && themes.includes(saved)) {
-        setTheme(saved);
-        document.documentElement.dataset.theme = saved;
-      }
-    } catch {}
+    let active=true;
+    const load=()=>{ void api<{theme:string}>("/appearance").then(({theme})=>{
+      if(active && themes.includes(theme)) {setTheme(theme);document.documentElement.dataset.theme=theme;}
+    }).catch(()=>{}); };
+    load();
+    const focus=()=>load();
+    window.addEventListener("focus",focus);
+    return ()=>{active=false;window.removeEventListener("focus",focus);};
   }, []);
+  if (user?.role !== "admin") return null;
   return (
     <div className="theme-picker" aria-label="Couleur de la boutique">
-      <span>Votre ambiance</span>
+      <span>Couleur de la boutique</span>
       {themes.map((t) => (
         <button
           key={t}
@@ -35,18 +42,21 @@ export function ThemeSwitcher() {
           aria-pressed={theme === t}
           title={themeNames[t] || t}
           className={"theme-dot " + t}
-          onClick={() => {
-            setTheme(t);
-            document.documentElement.dataset.theme = t;
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);setError("");
             try {
-              localStorage.setItem("pletosie-theme", t);
-            } catch {}
+              const saved=await api<{theme:string}>("/admin/appearance",{method:"PUT",body:JSON.stringify({theme:t})});
+              setTheme(saved.theme);document.documentElement.dataset.theme=saved.theme;
+            } catch(e) {setError((e as Error).message);}
+            finally {setBusy(false);}
           }}
         >
           <i />
           {themeNames[t] || t}
         </button>
       ))}
+      {error && <span role="alert">{error}</span>}
     </div>
   );
 }
