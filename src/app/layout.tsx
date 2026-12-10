@@ -1,3 +1,4 @@
+import { SITE_URL, jsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store";
 import { Shell } from "@/components/shell";
@@ -8,12 +9,14 @@ import "./community.css";
 import "./catalog.css";
 import "./commerce.css";
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? {verification:{google:process.env.GOOGLE_SITE_VERIFICATION}} : {}),
   title: {
-    default: "Pletosie — Des pièces qui vous ressemblent",
+    default: "Pletosie — Vêtements de créatrice à Cotonou, Bénin",
     template: "%s · Pletosie",
   },
   description:
-    "Découvrez l’atelier Pletosie : vêtements de créatrice, collections et pièces personnalisées.",
+    "Pletosie, atelier de mode à Cotonou au Bénin : robes, ensembles et créations personnalisées. Livraison au Bénin et à l’international sur demande.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Pletosie", statusBarStyle: "default" },
   icons: { apple: "/icons/icon-192.png" },
@@ -26,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="fr" data-scroll-behavior="smooth">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"Organization","@id":SITE_URL+"/#organization",name:"Pletosie",url:SITE_URL,description:"Atelier de mode à Cotonou, Bénin. Livraison internationale sur demande.",address:{"@type":"PostalAddress",addressLocality:"Cotonou",addressCountry:"BJ"}})}} />
         <StoreProvider>
           <PushProvider>
             <Shell>{children}</Shell>

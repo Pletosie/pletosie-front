@@ -1,6 +1,7 @@
+import { SITE_URL } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.SITE_URL;
+  const base = SITE_URL;
   return {
     rules: {
       userAgent: "*",
@@ -14,6 +15,8 @@ export default function robots(): MetadataRoute.Robots {
         "/panier",
         "/paiement/",
         "/offre/",
+        "/paiements",
+        "/api/",
       ],
     },
     ...(base ? { sitemap: `${base}/sitemap.xml` } : {}),

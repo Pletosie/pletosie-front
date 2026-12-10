@@ -76,6 +76,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <div>
           <h3>La boutique</h3>
+          <Link href="/atelier-cotonou">Notre atelier à Cotonou</Link>
           <Link href="/catalogue">Nos collections</Link>
           <Link href="/conversations">Une envie sur mesure</Link>
           <Link href="/guide-des-tailles">Guide des tailles</Link>

@@ -1,10 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { Icon } from "@/components/icon";
 import { notFound } from "next/navigation";
 const pages: Record<string, { title: string; paragraphs: string[] }> = {
   livraison: {
     title: "Votre pièce, jusqu’à vous.",
     paragraphs: [
-      "L’objectif de Pletosie est une livraison sous trois jours après confirmation du paiement, y compris pour les pièces personnalisées.",
+      "Pletosie est situé à Cotonou et livre principalement au Bénin. Les zones et frais disponibles sont présentés lors de la commande.",
+      "Une livraison internationale est possible sur demande. Contactez l’atelier avant de commander pour confirmer votre destination, les frais et les délais.",
       "Les zones desservies, frais, jours de service et modalités de remise restent à valider par la marque. Les ventes restent fermées tant que ces paramètres ne sont pas configurés.",
       "Votre adresse est enregistrée avec la commande. Un changement ultérieur de profil ne modifie pas une livraison déjà prévue.",
     ],
@@ -45,7 +47,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return { title: pages[slug]?.title || "Aide" };
+  return pageMetadata(pages[slug]?.title || "Aide", pages[slug]?.paragraphs[0] || "Informations Pletosie", `/aide/${slug}`);
 }
 export default async function Help({
   params,

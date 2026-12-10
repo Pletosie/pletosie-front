@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const ts=require('typescript');const fs=require('node:fs');
+const source=ts.transpileModule(fs.readFileSync('src/lib/seo.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;const m={exports:{}};new Function('module','exports',source)(m,m.exports);
+test('canonical and share URLs use the public site',()=>{const data=m.exports.pageMetadata('Atelier','Cotonou','/atelier-cotonou');assert.equal(data.alternates.canonical,m.exports.SITE_URL+'/atelier-cotonou');assert.equal(data.openGraph.url,data.alternates.canonical);});
+test('JSON-LD cannot close its script tag',()=>{const data=m.exports.jsonLd({name:'</script><script>alert(1)</script>'});assert.equal(data.includes('<'),false);assert.equal(JSON.parse(data).name,'</script><script>alert(1)</script>');});

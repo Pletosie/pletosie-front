@@ -1,5 +1,6 @@
+import { pageMetadata } from "@/lib/seo";
 import { SizeGuide } from "@/components/size-guide";
-export const metadata = { title: "Guide des tailles" };
+export const metadata = pageMetadata("Guide des tailles et mesures Pletosie","Choisissez votre taille et découvrez comment prendre vos mesures pour les vêtements Pletosie, atelier de mode à Cotonou.","/guide-des-tailles");
 export default function Guide() {
   return (
     <section className="wrap page prose">

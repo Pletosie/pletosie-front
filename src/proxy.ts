@@ -12,6 +12,7 @@ export function proxy(request: NextRequest) {
       "/conversations",
       "/panier",
       "/paiement",
+      "/paiements",
       "/offre",
     ].some((p) => path === p || path.startsWith(p + "/"))
   )
