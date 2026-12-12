@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Pletosie, atelier de mode à Cotonou au Bénin : robes, ensembles et créations personnalisées. Livraison au Bénin et à l’international sur demande.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Pletosie", statusBarStyle: "default" },
-  icons: { apple: "/icons/icon-192.png" },
+  icons: { icon: [{url:"/icons/favicon.png",sizes:"48x48",type:"image/png"}], apple: "/icons/apple-touch-icon.png" },
 };
 export default function RootLayout({
   children,
@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="fr" data-scroll-behavior="smooth">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"Organization","@id":SITE_URL+"/#organization",name:"Pletosie",url:SITE_URL,description:"Atelier de mode à Cotonou, Bénin. Livraison internationale sur demande.",address:{"@type":"PostalAddress",addressLocality:"Cotonou",addressCountry:"BJ"}})}} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"Organization","@id":SITE_URL+"/#organization",name:"Pletosie",url:SITE_URL,logo:SITE_URL+"/icons/icon-512.png",description:"Atelier de mode à Cotonou, Bénin. Livraison internationale sur demande.",address:{"@type":"PostalAddress",addressLocality:"Cotonou",addressCountry:"BJ"}})}} />
         <StoreProvider>
           <PushProvider>
             <Shell>{children}</Shell>

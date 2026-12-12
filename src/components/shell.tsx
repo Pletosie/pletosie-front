@@ -22,8 +22,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <header>
         <div className="header-inner">
           <Link className="brand" href="/">
-            pletosie<span>WEAR YOUR ENERGY</span>
-            <Icon name="asterisk" size={22} />
+            <img className="brand-logo" src="/icons/brand-logo.png" width="64" height="64" alt="" /><span className="brand-wordmark">Plétosie<small>WEAR YOUR ENERGY</small></span>
           </Link>
           <form action="/catalogue" className="search">
             <Icon name="search" />
@@ -65,8 +64,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <footer>
         <div className="footer-brand">
           <Link className="brand" href="/">
-            pletosie
-            <Icon name="asterisk" size={22} />
+            <img className="brand-logo" src="/icons/brand-logo.png" width="64" height="64" alt="" /><span className="brand-wordmark">Plétosie</span>
           </Link>
           <p>
             Des pièces qui racontent votre histoire.
